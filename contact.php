@@ -20,6 +20,7 @@ const TOPICS = [
     'Denials & appeals',
     'AR follow-up',
     'Payment posting',
+    'Credentialing & enrollment',
     'Full-cycle RCM',
 ];
 

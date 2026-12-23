@@ -232,6 +232,7 @@ nav a.on, nav a:hover { color: var(--brand); background: var(--brand2); }
 }
 .svc { display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: start; padding: 32px 0; border-top: 1px solid var(--line); }
 .svc h2 { font-size: 1.5rem; }
+.svc[id] { scroll-margin-top: 96px; }
 .svc .card p { margin: 0; color: var(--ink); }
 @media (max-width: 760px) {
   .svc { grid-template-columns: 1fr; }
@@ -350,7 +351,7 @@ a.topbar-item:hover { color: #f0a84a; }
    Home: feature cards under the banner
    ========================================================================== */
 .features { padding: 0; background: var(--surf); border-bottom: 1px solid var(--line); }
-.feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+.feat-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
 .feat { position: relative; overflow: hidden; padding: 40px 26px 92px; }
 .feat + .feat { border-left: 1px solid var(--line); }
 .feat-head { display: grid; grid-template-columns: 50px 1fr; gap: 16px; }
@@ -375,6 +376,17 @@ a.topbar-item:hover { color: #f0a84a; }
 }
 .feat-arrow svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .feat:hover .feat-arrow { background: var(--brand); color: var(--bg); }
+/* Four feature cards in one row: icon above the text so the text gets the full width */
+@media (min-width: 1101px) {
+  .feat { padding: 36px 24px 92px; }
+  .feat-head { grid-template-columns: 1fr; gap: 14px; }
+}
+/* Four feature cards: 2 x 2 on tablets */
+@media (max-width: 1100px) and (min-width: 861px) {
+  .feat-grid { grid-template-columns: repeat(2, 1fr); }
+  .feat:nth-child(odd) { border-left: 0; }
+  .feat:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
 @media (max-width: 860px) {
   .feat-grid { grid-template-columns: 1fr; }
   .feat + .feat { border-left: 0; border-top: 1px solid var(--line); }
